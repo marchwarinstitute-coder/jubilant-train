@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMSS Exam Management Web Portal — Nepal IEMIS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <h1 id="login-school-title">SMSS Exam Management Portal</h1>
+          <p id="login-school-sub">Nepal CEHRD IEMIS Integrated Attendance, Meal &amp; Marks Hub</p>
+        </div>
+      </div>
+
+      <div id="login-storage-pill" class="alert alert-info" style="padding:7px 10px; font-size:11.5px;"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-id">Login ID or Email</label>
+          <input type="text" id="login-id" class="input" placeholder="e.g. admin or teacher.eng" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" class="input" placeholder="Enter password" required autocomplete="current-password" />
+        </div>
+        <div id="login-err" class="alert alert-warning hidden" style="padding:7px 10px;"></div>
+        <button type="submit" class="btn btn-primary btn-block" style="padding:10px;">🔐 Sign In to Portal</button>
+      </form>
+
+      <div id="demo-login-section" class="demo-box">
+        <div class="demo-title">1-Click Instant Demo Accounts (or use ID / Pass shown)</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-demo="admin">
+            <strong>🛡️ Admin (Full Access)</strong>
+            <span>ID: admin • Pass: admin123</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo="teacher.eng">
+            <strong>📘 Teacher A (Class 8 Eng)</strong>
+            <span>ID: teacher.eng • Pass: 123456</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo="teacher.c1">
+            <strong>📗 Teacher B (Class 1 All)</strong>
+            <span>ID: teacher.c1 • Pass: 123456</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo="teacher.att">
+            <strong>📅 Teacher C (Att/Meal)</strong>
+            <span>ID: teacher.att • Pass: 123456</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APPLICATION SHELL ===================== -->
+  <div id="app-shell" class="hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h2 id="sb-school-name">Shreemati Manraji Devi Secondary School</h2>
+        <small id="sb-school-meta">EMIS: 490550005 • Session 2083</small>
+      </div>
+      <nav class="nav-list" id="nav-list"></nav>
+      <div class="sidebar-foot">
+        <div style="font-weight:700; color:#fff;" id="sb-user-name">User</div>
+        <div style="font-size:11px; color:#a5b4fc; margin-bottom:8px;" id="sb-user-role">Role</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="btn-change-my-pass" style="flex:1; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);">🔑 Pass</button>
+          <button class="btn btn-sm btn-danger" id="btn-logout" style="flex:1;">Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-sm mobile-menu-btn" id="btn-mobile-menu">☰</button>
+          <h3 class="topbar-title" id="page-title">Dashboard</h3>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-indigo" id="sync-status-badge">💾 Local Storage Mode</span>
+          <button class="btn btn-sm btn-success hidden" id="btn-cloud-sync-now">🔄 Sync Cloud</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content"></main>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL & TOAST ===================== -->
+  <div id="modal-root" class="hidden"></div>
+  <div id="toast"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="xlsx-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
